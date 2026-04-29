@@ -1,198 +1,383 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>Aldo Pandu | Portfolio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yogy Surya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html,body{
+ overflow-x:hidden; /* hilangkan garis biru/scroll ke kanan */
+}
 
-  <!-- ICON -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+body{
+ color:#fff;
+ scroll-behavior:smooth;
+ background: radial-gradient(circle at top left, #1e3a8a, transparent 40%),
+             radial-gradient(circle at bottom right, #0ea5e9, transparent 40%),
+             #0f172a;
+ position:relative;
+ overflow-x:hidden;
+}
+
+/* BINTANG */
+body::before{
+ content:"";
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%, white, transparent),
+ radial-gradient(1.5px 1.5px at 70% 80%, white, transparent),
+ radial-gradient(1px 1px at 40% 60%, white, transparent),
+ radial-gradient(2px 2px at 90% 20%, white, transparent),
+ radial-gradient(1.5px 1.5px at 10% 90%, white, transparent);
+ background-repeat:repeat;
+ opacity:0.6;
+ z-index:-1;
+ background-attachment:fixed; /* biar tidak ikut geser */
+}
+
+@keyframes starsMove{
+ from{transform:translateY(0)}
+ to{transform:translateY(-200px)}
+}
+
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);position:fixed;top:0;left:0;width:100%;z-index:1000}
+.logo{font-weight:700;color:#38bdf8}
+.nav-links{display:flex;list-style:none}
+.nav-links li{margin-left:25px}
+.nav-links a{text-decoration:none;color:#fff;transition:.3s}
+.nav-links a:hover{color:#38bdf8}
+
+section{padding:80px 60px; scroll-margin-top:100px;} /* biar navbar tidak nutup saat klik */
+h2{text-align:center;margin-bottom:40px}
+
+.hero{height:100vh;display:flex;align-items:center}
+.hero-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+      width:100%;
+      max-width:1100px;
+      margin:0 auto;
+    }
+.hero-text{
+      text-align:left;           /* jangan terlalu center */
+      padding:0 10px;
+      margin-left:20px;          /* geser sedikit ke kanan, tapi nggak berlebihan */
+    }
+.hero-text h1{
+      font-size:48px;
+      white-space:nowrap;
+      overflow:hidden;
+      border-right:2px solid #fff;
+      width:0;
+      animation:typing1 3s steps(30, end) forwards, blink .7s infinite, hideCursor 0.1s forwards;
+      animation-delay:0s,0s,3s; /* cursor hilang setelah typing selesai */
+    }
+
+    @keyframes hideCursor{
+      to{border-right:0}
+    }
+
+    @keyframes typing1{
+      from{width:0}
+      to{width:100%}
+    }
+
+    @keyframes blink{
+      50%{border-color:transparent}
+    }
+.hero-text span{color:#38bdf8}
+.hero-text h2{
+      margin:10px 0;
+      color:#cbd5f5;
+      font-weight:400;
+      text-align:center;
+      opacity:0;
+      animation:fadeIn 2s ease forwards;
+      animation-delay:3s;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .hero-text p{
+      text-align:center;
+      max-width:500px;
+      margin:10px auto 0 auto;
+      line-height:1.6;
+      opacity:0;
+      animation:fadeIn 2s ease forwards;
+      animation-delay:5s;
+    }
+.hero-box{
+      display:flex;
+      justify-content:flex-end;  /* tetap ke kanan */
+      padding-right:40px;        /* tapi agak ditarik ke tengah */
+    }
+.hero-box img{width:300px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{
+      background:rgba(30,41,59,0.7);
+      backdrop-filter:blur(10px);
+      padding:20px;
+      border-radius:15px;
+      transition:.3s;
+    }
+
+    
+.card:hover{transform:translateY(-8px)}
+
+footer{text-align:center;padding:30px;background:rgba(0,0,0,0.4)}
+
+/* ANIMASI VARIASI */
+.fade-up{
+ opacity:0;
+ transform:translateY(40px);
+ transition:all .8s ease;
+}
+
+.fade-down{
+ opacity:0;
+ transform:translateY(-40px);
+ transition:all .8s ease;
+}
+
+.fade-left{
+ opacity:0;
+ transform:translateX(-40px);
+ transition:all .8s ease;
+}
+
+.fade-right{
+ opacity:0;
+ transform:translateX(40px);
+ transition:all .8s ease;
+}
+
+.fade-up.show,
+.fade-down.show,
+.fade-left.show,
+.fade-right.show{
+ opacity:1;
+ transform:translate(0,0);
+}
+.fade.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+.hero-container{grid-template-columns:1fr;text-align:center}
+.hero-box{justify-content:center}
+section{padding:60px 20px}
+}
+</style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
 <nav class="navbar">
-  <div class="logo">Aldo</div>
-
-  <ul class="nav-links">
-    <li><a href="#home">Beranda</a></li>
-    <li><a href="#about">Tentang</a></li>
-    <li><a href="#projects">Proyek</a></li>
-    <li><a href="#skills">Skill</a></li>
-  </ul>
+<div class="logo">Yogy Surya</div>
+<ul class="nav-links">
+<li><a href="#home">Beranda</a></li>
+<li><a href="#about">Tentang</a></li>
+<li><a href="#projects">Pengalaman</a></li>
+<li><a href="#skills">Skill</a></li>
+<li><a href="#cert">Sertifikat</a></li>
+<li><a href="#contact">Kontak</a></li>
+</ul>
 </nav>
 
-<!-- HERO -->
-<section id="home" class="hero">
-  <div class="hero-container">
-
-    <!-- KIRI -->
-    <div class="hero-text">
-      <h1>Halo, Saya <span>Aldo Pandu</span></h1>
-      <h2>Mobile Developer & UI/UX Designer</h2>
-      <p>
-        Saya fokus pada pengembangan aplikasi mobile menggunakan Flutter
-        serta desain UI/UX menggunakan Figma.
-      </p>
-    </div>
-
-    <!-- KANAN -->
-    <div class="hero-box">
-      <img src="img/profile.jpeg" alt="Aldo">
-    </div>
-
-  </div>
+<section id="home" class="hero fade-right">
+<div class="hero-container">
+<div class="hero-text">
+<h1>Halo, Saya <span>Yogy Surya</span></h1>
+<h2>UI/UX Designer & Quality Assurance</h2>
+<p>Saya memiliki minat pada bidang desain UI/UX dan pengujian aplikasi untuk menciptakan produk digital yang berkualitas.</p>
+</div>
+<div class="hero-box">
+<img src="img/profile.jpeg">
+</div>
+</div>
 </section>
 
-<!-- //tentang saya -->
-
-<section id="about">
-  <h2>Tentang Saya</h2>
-
-  <div class="about-container">
-
-    <!-- KIRI -->
-    <div class="about-text">
-      <p>
-        Saya merupakan mahasiswa D4 Teknik Informatika yang memiliki minat besar dalam pengembangan aplikasi mobile dan desain antarmuka.
-        Saya terbiasa membangun aplikasi menggunakan Flutter dan merancang tampilan menggunakan Figma.
-      </p>
-
-      <p>
-        Saya senang menciptakan aplikasi yang modern, sederhana, dan mudah digunakan serta terus belajar untuk meningkatkan kemampuan saya di bidang teknologi.
-      </p>
-    </div>
-
-    <!-- KANAN -->
-    <div class="about-info">
-      <p><strong>Nama:</strong> Aldo Pandu</p>
-      <p><strong>Status:</strong> Mahasiswa</p>
-      <p><strong>Fokus:</strong> Mobile Developer</p>
-      <p><strong>Tools:</strong> Flutter & Figma</p>
-    </div>
-
-  </div>
-
-  <!-- STATS -->
-  <div class="about-stats">
-    <div class="stat-box">
-      <h3>2+</h3>
-      <p>Project</p>
-    </div>
-
-    <div class="stat-box">
-      <h3>1+</h3>
-      <p>Tahun Belajar</p>
-    </div>
-
-    <div class="stat-box">
-      <h3>4+</h3>
-      <p>Skill</p>
-    </div>
-  </div>
-
+<section id="about" class="fade-left">
+<h2>Tentang Saya</h2>
+<div class="grid">
+<div class="card"><p>Saya merupakan mahasiswa semester 4 Teknik Informatika yang tertarik pada bidang UI/UX dan Quality Assurance. Saya memiliki pengalaman mengerjakan beberapa proyek aplikasi selama perkuliahan. Saya tertarik dalam merancang tampilan aplikasi yang mudah digunakan serta memastikan kualitas sistem berjalan dengan baik. Saya memiliki semangat belajar yang tinggi, teliti, dan siap mengembangkan kemampuan melalui pengalaman baru.</p></div>
+<div class="card"><p>nama: Yogy Surya Wijaya <br> status: Mahasiswa <br> Fokus: Desain UI/UX & Quality Assurance </p></div>
+</div>
 </section>
 
-<!-- PROJECT -->
-<section id="projects">
-  <h2>Proyek Saya</h2>
+<!-- PENGALAMAAN & PROYEK -->
+<section id="projects" class="fade-up">
+<h2>Pengalaman & Proyek</h2>
+<div class="grid">
 
-  <div class="grid">
+<div class="card">
+  <img src="img/mokapos1.jpeg" alt="Sertifikat 1" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>SI MOKAPOS (Sistem Kasir Toko Kelontong)</h3>
+<p><strong>Peran:</strong> Sistem Analys Junior</p>
+<p><strong>TanggungJawab:</strong> Bertanggung jawab membantu merancang diagram sistem seperti flowchart untuk memetakan alur sistem aplikasi kasir mokapos.</p>
+<!-- <ul> -->
+<!-- <li>Merancang UI/UX menggunakan Figma</li>
+<li>Mengelola tim pengembangan</li>
+<li>Membuat alur sistem yang efisien</li> -->
+<!-- </ul> -->
 
-  <!-- PROJECT 1 -->
-  <div class="card">
-    <h3>Aplikasi Tracer Study</h3>
-    <p>
-      Aplikasi mobile untuk alumni menggunakan Flutter dengan desain UI/UX dari Figma.
-    </p>
-  </div>
+<a href="https://pameran-jti.polije.ac.id/product/100/moka-pos" onclick="openModal('img/project1.jpg','SI KUNIR')" 
+style="display:inline-block;margin-top:10px;color:#38bdf8;text-decoration:none;font-weight:600">
+👉 Lihat Pameran
+</a>
 
-  <!-- PROJECT 2 -->
-  <div class="card">
-    <h3>SI KUNIR (Sistem Informasi Desa)</h3>
-    <p>
-      Sistem informasi desa berbasis web & mobile untuk pengelolaan data dan layanan masyarakat desa.
-    </p>
-    <a href="https://pameran-jti.polije.ac.id/product/425/si-kunir-sistem-informasi-desa-kuncir" target="_blank" class="btn">Lihat Detail</a>
-  </div>
+</div>
 
-  <!-- PROJECT 3 -->
-  <div class="card">
-    <h3>Zepatoe Kasir App</h3>
-    <p>
-      Aplikasi kasir digital untuk membantu pencatatan transaksi dan manajemen penjualan.
-    </p>
-    <a href="https://pameran-jti.polije.ac.id/product/235/aplikasi-kasir-zepatoe" target="_blank" class="btn">Lihat Detail</a>
-  </div>
+<div class="card">
+  <img src="img/mokapos2.jpeg" alt="Sertifikat 1" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>SI MOKAPOS (Sistem Kasir Toko Kelontong)</h3>
+<p><strong>Peran:</strong> Administrator</p>
+<p><strong>TanggungJawab:</strong> Bertanggung jawab terhadap segala dokumen, data serta segala hal administratif yang berkepentingan dengan Proyek.</p>
+<!-- <ul> -->
+<!-- <li>Merancang UI/UX menggunakan Figma</li>
+<li>Mengelola tim pengembangan</li>
+<li>Membuat alur sistem yang efisien</li> -->
+<!-- </ul> -->
 
-  <!-- PROJECT 4 -->
-  <div class="card">
-    <h3>Famly Book</h3>
-    <p>
-      Aplikasi kasir untuk membantu pencatatan transaksiLaundry.
-    </p>
-    <a href="https://pameran-jti.polije.ac.id/x23241_ng/product/131/famly-book" target="_blank" class="btn">Lihat Detail</a>
-  </div>
+<a href="https://pameran-jti.polije.ac.id/x23241_ng/product/123/moka-pos" onclick="openModal('img/project1.jpg','SI KUNIR')" 
+style="display:inline-block;margin-top:10px;color:#38bdf8;text-decoration:none;font-weight:600">
+👉 Lihat Pameran
+</a>
+
+</div>
+
+<div class="card">
+  <img src="img/masnur.jpeg" alt="Sertifikat 1" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>SI MasNur (Sistem Digital Masjid Nurul Huda)</h3>
+<p><strong>Peran:</strong> Project Manager, UI/UX Designer Junior, dan Test Manager</p>
+<p><strong>TanggungJawab:</strong> Bertanggung jawab dalam mengelola jalannya proyek, membantu merancang desain antarmuka menggunakan figma, serta melakukan pengujian sistem untuk memastikan aplikasi berjalan dengan baik dan sesuai kebutuhan pengguna.</p>
+<!-- <ul> -->
+<!-- <li>Merancang UI/UX menggunakan Figma</li>
+<li>Mengelola tim pengembangan</li>
+<li>Membuat alur sistem yang efisien</li> -->
+<!-- </ul> -->
+
+<a href="https://pameran-jti.polije.ac.id/product/426/masnur" onclick="openModal('img/project1.jpg','SI KUNIR')" 
+style="display:inline-block;margin-top:10px;color:#38bdf8;text-decoration:none;font-weight:600">
+👉 Lihat Pameran
+</a>
+
+</div>
+
+<!-- <div class="card">
+<h3>SI KUNIR (Sistem Informasi Desa)</h3>
+<p><strong>Peran:</strong> Project Manager & UI/UX Designer</p>
+<p><strong>Deskripsi:</strong> Sistem informasi desa berbasis web & mobile untuk pengelolaan data dan layanan administrasi.</p>
+<ul>
+<li>Merancang UI/UX menggunakan Figma</li>
+<li>Mengelola tim pengembangan</li>
+<li>Membuat alur sistem yang efisien</li>
+</ul>
+
+<a href="javascript:void(0)" onclick="openModal('img/project1.jpg','SI KUNIR')" 
+style="display:inline-block;margin-top:10px;color:#38bdf8;text-decoration:none;font-weight:600">
+👉 Lihat Pameran
+</a>
+
+</div> -->
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-down">
+<h2>Skill</h2>
+<div class="grid">
+<div class="card">Figma</div>
+<div class="card">Canva</div>
+<div class="card">QA Testing</div>
+<div class="card">Katalon</div>
+<div class="card">Manajemen Proyek</div>
+<div class="card">Kepemimpinan</div>
+<div class="card">Komunikasi</div>
+<div class="card">Bekerja Tim</div>
+<div class="card">Problem Solving</div>
+<div class="card">Public Speaking</div>
+</div>
+</section>
+
+<!-- SERTIFIKAT -->
+<section id="cert" class="fade-left">
+<h2>Sertifikat</h2>
+
+<div class="grid">
+
+<div class="card" style="text-align:center">
+<img src="img/sertifikat1.jpg" alt="Sertifikat 1" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>HKI Sistem Digital Masnur</h3>
+</div>
+
+<div class="card" style="text-align:center">
+<img src="img/sertifikat2.jpg" alt="Sertifikat 2" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>Bootcamp UI/UX</h3>
+</div>
+
+<div class="card" style="text-align:center">
+<img src="img/sertifikat3.jpg" alt="Sertifikat 3" style="width:100%;border-radius:10px;margin-bottom:15px">
+<h3>Study Club Ui/UX</h3>
+</div>
 
 </div>
 
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <h2>Skill</h2>
+<!-- KONTAK & MEDIA SOSIAL -->
+<section id="contact" class="fade">
+<h2>Kontak & Media Sosial</h2>
+<div class="grid">
 
-  <div class="grid">
+<div class="card" style="text-align:center">
+<i class="fa-solid fa-envelope" style="font-size:24px;margin-bottom:10px"></i>
+<p>Email: yogysurya202@email.com</p>
+</div>
 
-    <div class="card">
-      <img src="img/logo_flutter.jpeg" class="skill-icon">
-      <p>Flutter</p>
-    </div>
+<div class="card" style="text-align:center">
+<i class="fa-brands fa-github" style="font-size:24px;margin-bottom:10px"></i>
+<p>github.com/yogy</p>
+</div>
 
-    <div class="card">
-      <i class="fa-brands fa-figma"></i>
-      <p>Figma</p>
-    </div>
+<div class="card" style="text-align:center">
+<i class="fa-brands fa-linkedin" style="font-size:24px;margin-bottom:10px"></i>
+<p>linkedin.com/in/yogy</p>
+</div>
 
-    <div class="card">
-      <i class="fa-solid fa-pen-nib"></i>
-      <p>UI/UX Design</p>
-    </div>
+<div class="card" style="text-align:center">
+<i class="fa-brands fa-instagram" style="font-size:24px;margin-bottom:10px"></i>
+<p>@yog_giyo</p>
+</div>
 
-    <div class="card">
-      <i class="fa-solid fa-mobile-screen"></i>
-      <p>Mobile Development</p>
-    </div>
-
-  </div>
-
+</div>
 </section>
 
-<footer>
-  <p>© 2026 Aldo Pandu</p>
-
-  <div class="social-icons">
-    <a href="https://github.com/aldo27-bot" target="_blank">
-      <i class="fa-brands fa-github"></i>
-    </a>
-
-    <a href="https://linkedin.com/in/usernamekamu" target="_blank">
-      <i class="fa-brands fa-linkedin"></i>
-    </a>
-
-    <a href="mailto:aldopanduws@gmail.com">
-      <i class="fa-solid fa-envelope"></i>
-    </a>
-
-    <a href="https://instagram.com/aldo.pnd" target="_blank">
-      <i class="fa-brands fa-instagram"></i>
-    </a>
-  </div>
+<!-- FOOTER -->
+<footer class="fade-up">
+<p>© 2026 Yogy Surya</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})})
+document.querySelectorAll('.fade-up, .fade-down, .fade-left, .fade-right').forEach(el=>obs.observe(el));
+
+
+</script>
+
 </body>
 </html>
